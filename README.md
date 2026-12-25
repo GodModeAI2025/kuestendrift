@@ -28,7 +28,19 @@ Den Link privat behandeln. Er öffnet den freien Platz. Für den Verbindungsaufb
 
 Bestleistung und Ton bleiben lokal im Browser.
 
-## Bildvergleich
+## Fahrhinweise und Kameraführung
+
+Der Blick folgt der nächsten Kurve. Bei Gegenverkehr siehst du die Seite des Autos und seinen Abstand. In der Nähe der Leitplanke hat der Hinweis zur Straßenmitte Vorrang.
+
+Bei reduzierter Bewegung in den Systemeinstellungen bleibt der Horizont waagerecht. Die Einstellung wird beim Laden gelesen. [Fahrvergleich und Prüfung](docs/RENNTEST.md)
+
+| Vorher | Jetzt |
+| --- | --- |
+| ![Küstendrift, frühere Fahrt](bilder/fahrt-alt.jpg) | ![Küstendrift, optimierte Fahrt](bilder/fahrt-neu.jpg) |
+
+562 m vor dem Meer beim Slide am blauen Wagen, jeweils bei Spielschritt 253.
+
+## Erster Bildvergleich
 
 In der ersten langen Kurve kommt das blaue Auto entgegen. Der Handschuh gleitet bei 56 km/h neben dem gelben Mittelstreifen. Beide Aufnahmen zeigen denselben Spielschritt 259 bei gleicher Eingabe und 1152 × 648 Pixeln.
 

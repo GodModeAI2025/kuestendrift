@@ -75,3 +75,11 @@ Die Lage auf dem Brett folgt der Steigung und Krümmung derselben Fahrbahn wie d
 Die Vergleichsfahrt endet nach 2.433 Schritten mit 313 Punkten. Sie prüft eine enge Begegnung, einen langen Slide, Stürze und die Weiterfahrt bis zum Meer. In der ersten langen Kurve kommt das blaue Auto entgegen. Der Handschuh gleitet bei 56 km/h neben dem gelben Mittelstreifen. Prüfe den Vergleich bei identischer Eingabefolge. Miss die Bildrate mit laufender Uhr. Prüfe Start und Steuerung bei 320 Pixeln Breite, Hoch- und Querformat. Spiele zu zweit bis zur Wertung, trenne den Datenkanal und prüfe Wiederaufnahme und Revanche. Protokolliere, was wirklich auf Geräten und was in Browserprozessen geprüft wurde.
 
 Das Board folgt dem Straßenverlauf und simuliert das Rutschen über Bremskraft und Neigung. Das Aufstehen nach dem Sturz geschieht automatisch. An engen Kurven können Hand und Rollen geringfügig über dem Asphalt liegen.
+
+## Auftrag für die Überarbeitung nach Passregen
+
+Übertrage die Erkenntnisse zur vorausschauenden Kamera, lesbaren Fahrhinweisen und ruckelfreien Bedienung auf Küstendrift. Die Fahrregeln, Strecken, Tasten, Geschwindigkeiten, Bestleistungen und das Online-Duell bleiben erhalten. Die Hilfe darf keine Eingabe übernehmen.
+
+Für Gegenverkehr zählt die gemeinsame Annäherungsgeschwindigkeit. Seite des Autos und Richtung des Ausweichens dürfen nicht verwechselt werden. Bei einer Leitplanke einen Pfeil zur Mitte zeigen, bei einem Auto seine Position in Worten.
+
+Pflege die [Technikentscheidung](docs/ARCHITEKTUR.md) und den [neuen Bildvergleich](docs/RENNTEST.md). Halte denselben Moment vor und nach den Änderungen fest. Prüfe mit mindestens zwei getrennten Browserprofilen und teste mehrere Bildschirmgrößen sowie reduzierte Bewegung. Die Messung der Bildrate braucht eine echte Uhr.

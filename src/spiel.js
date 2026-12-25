@@ -1,5 +1,5 @@
 import * as T from 'three';
-import {PI,TAU,sin,cos,abs,min,max,sqrt,pow,floor,round,exp,atan2,hypot,clamp,mix,smooth,damp,wrap,vec,scene,camera,renderer,state,random,run,finish,stats,$,setText,axes,held,flash,impact,moment,view,sound,ambience,load,store,meter} from './engine.js';
+import {PI,TAU,sin,cos,abs,min,max,sqrt,pow,floor,round,exp,atan2,hypot,clamp,mix,smooth,damp,wrap,vec,scene,camera,renderer,state,random,run,guide,finish,stats,$,setText,axes,held,flash,impact,moment,view,sound,ambience,load,store,meter} from './engine.js';
 import {group,mesh,mat,loft,unlit,instances,grid,paint,clouds,world,motes,glow,shade,box,rod,disc,label,bake,orb,torus,tube,noiseMap} from './art.js';
 import {person} from './people.js';
 import {grainMap,sandstone} from './rock.js';
@@ -57,7 +57,7 @@ function coastalRoad(){
       c.strokeStyle='rgba(12,9,16,'+r(.21,.56)+')';c.lineWidth=r(6,15);c.stroke();
     }
   }
-  const m=mat(0xdbd9e8,{map,bumpMap:map,bumpScale:.036,roughness:.82});
+  const m=mat(0xbbc5d6,{map,bumpMap:map,bumpScale:.042,roughness:.74});
   road.strip(scene,-20,711,-4.32,4.32,m,0,16.3,.75);
   const earth=grainMap(753);earth.repeat.set(3.2,128);
   const mesa=mat(0xdcb279,{map:earth,bumpMap:earth,bumpScale:.14,roughness:.97});
@@ -69,7 +69,7 @@ function coastalRoad(){
     },s<0);
     mesh(scene,dirt,mesa,0,0,0,false);
   }
-  const steel=mat(0xb9b5b2,{metalness:.38,roughness:.45,side:T.DoubleSide}),dark=mat(0x533b33);
+  const steel=mat(0xb6c4d2,{metalness:.53,roughness:.34,side:T.DoubleSide}),dark=mat(0x533b33);
   for(const y of [.557,.726])road.strip(scene,-15,625,4.967,5.08,steel,y,2,1.1);
   const barrier=grid(4,440,(u,v,i)=>{
     const x=[5.062,4.94,5.035,4.94,5.062][i];
@@ -160,7 +160,7 @@ function sea(){
 }
 function setup(){
   stats(['points','Punkte'],['speed','km/h'],['left','Zum Meer']);
-  sun=world({top:'#625b97',horizon:'#ffba78',sun:[62,29,-96],ground:'#766053',ambient:'#cbc9ee',light:'#ffdc9a',density:.00235,fog:'#e2a590',power:3.54,hemi:1.72,reflect:.35,shadow:33,map:1536,exposure:1.17,far:1590});
+  sun=world({top:'#594d98',horizon:'#ffc078',sun:[62,31,-96],ground:'#8d756c',ambient:'#cfdbff',light:'#ffdfa7',density:.00285,fog:'#e8ab9f',power:3.45,hemi:1.88,reflect:.41,shadow:30,map:1536,exposure:1.17,far:1590});
   longboard();coastalRoad();water=sea();
 }
 
@@ -264,17 +264,24 @@ function draw(dt,t){
   sun.follow(root.position.x,root.position.y,root.position.z);
   const cover=state.phase==='intro'&&camera.aspect>1;
   const cameraX=x+lean*.47+(cover?2.32:.47);
-  const at=road.point(d-(cover?3.5:3.74)-(camera.aspect<1?1.77:0),cameraX,1.24+v*.011+roll*.54);
-  const aim=road.point(d+5.25,x+side*.44-(cover?3.42:0),1.58);
-  view(at,aim,54+v*.56+slide*2.82,dt,10.6,-lean*.087);
+  const at=road.point(d-(cover?3.5:3.74)-(camera.aspect<1?1.77:0),cameraX,1.25+v*.015+roll*.54);
+  const aim=road.point(d+(cover?5.25:5.25+v*.139),x+side*.32-(cover?3.42:0),1.61);
+  view(at,aim,54+v*.56+slide*2.82,dt,11.3,-lean*.051);
   water.value=t;
+  const traffic=cars.find(a=>a.at>d&&a.at-d<(v+a.speed)*1.5);
+  const bend=heading(d+v*1.46)-heading(d);
+  if(fall)guide('Sturz · Aufstehen');
+  else if(abs(x)>3.5)guide('Leitplanke',-Math.sign(x)*PI/2,true);
+  else if(traffic)guide((traffic.x<0?'Auto links · ':'Auto rechts · ')+Math.ceil(traffic.at-d)+' m',null,abs(traffic.x-x)<1.38);
+  else if(abs(bend)>.18)guide(bend>0?'Rechtskurve':'Linkskurve',Math.sign(bend)*.98);
+  else guide('');
   dust.obj.visible=fall||slide>.79;
   const hand=rider.pairs[signNow<0?1:0].slider.getWorldPosition(vec());
-  const guide=road.point(d,x,0);
+  const contact=road.point(d,x,0);
   dust.update((p,i)=>{
     const a=5*i,l=wrap(t*2.72+debris[a],1);
     const point=road.point(d-l*3,x+(fall?0:signNow*.57)+l*(debris[a+1]-.5)*.8,.04+l*debris[a+2]*(fall?1.71:.26));
-    p.setXYZ(i,point.x+(fall?0:hand.x-guide.x-signNow*.57),point.y,point.z+(fall?0:hand.z-guide.z));
+    p.setXYZ(i,point.x+(fall?0:hand.x-contact.x-signNow*.57),point.y,point.z+(fall?0:hand.z-contact.z));
   });
   setText('#points',floor(points).toLocaleString('de-DE'));setText('#left',max(0,Math.ceil(goal-d))+' m');setText('#speed',round(v*3.6));
 }
