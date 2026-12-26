@@ -2,6 +2,8 @@
 
 [**Spielen**](https://godmodeai2025.github.io/kuestendrift/)
 
+[**Spielszene als GIF** · 3,0 s](bilder/spiel.gif) · [Vorher und nachher](PROMPT.md#bildvergleich) · [Steuerung](PROMPT.md#bedienung) · [Architektur](docs/ARCHITEKTUR.md)
+
 Vom Sonnenpass führen 640 Meter Straße bis zum Meer. In der Hocke gewinnt das Board Tempo. Ein Slide bremst es und bringt mit wachsender Länge mehr Punkte. Ein enger Pass an einem Auto bringt 145 Punkte. Nach einem Sturz rollt der Fahrer kurz ins Gras und setzt die Fahrt fort.
 
 ## Start und Steuerung

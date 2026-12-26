@@ -83,3 +83,33 @@ Das Board folgt dem Straßenverlauf und simuliert das Rutschen über Bremskraft 
 Für Gegenverkehr zählt die gemeinsame Annäherungsgeschwindigkeit. Seite des Autos und Richtung des Ausweichens dürfen nicht verwechselt werden. Bei einer Leitplanke einen Pfeil zur Mitte zeigen, bei einem Auto seine Position in Worten.
 
 Pflege die [Technikentscheidung](docs/ARCHITEKTUR.md) und den [neuen Bildvergleich](docs/RENNTEST.md). Halte denselben Moment vor und nach den Änderungen fest. Prüfe mit mindestens zwei getrennten Browserprofilen und teste mehrere Bildschirmgrößen sowie reduzierte Bewegung. Die Messung der Bildrate braucht eine echte Uhr.
+
+## Grafik und Steuerung · 26. Dezember 2026
+
+Fahre den Sonnenpass bis zum Meer hinunter. Geh in die Hocke für Tempo und bremse vor der Kurve im Slide. Erhalte Regeln, Spielstände und vorhandene Spielarten. Nutze die bestehende Darstellung und Eingabesteuerung. Zeige die nächste Aktion vor dem Auslösen und gib nach der Eingabe eine sichtbare Rückmeldung. Bewahre das Solospiel ohne Netz und den zweiten Platz per Einladungslink.
+
+### Bedienung
+
+← → – Lehnen · Leertaste halten – Rutschen · ↑ oder ↓ – Tief gehen · Maus ziehen – Steuern und ducken
+
+Links lenken, nach unten ziehen zum Ducken. In Kurven „Slide“ halten.
+
+### Was sich im Spiel gezeigt hat
+
+Lenken und Bremsen müssen gleichzeitig funktionieren. Der linke Daumen bestimmt die Kurve, der rechte kann den Slide halten und unabhängig wieder lösen.
+
+Asphalt und Felsflanken haben sichtbares Relief. Stärkeres Sonnenlicht hebt die Handschuhe vor der Straße ab. Der Startblick lässt dem Board mehr Platz.
+
+### Wiederholbare Prüfung
+
+In die Hocke gehen, eine Kurve im Slide fahren und wieder aufrichten. Beim Lösen des Slides muss der Lenkeinschlag erhalten bleiben.
+
+Mit eingerichteter Testumgebung laufen `npm test`, `npm run test:browser`, `npm run test:online`. Für die letzte Prüfung brauchen die beiden Browser eine Netzverbindung. Die [Architektur](docs/ARCHITEKTUR.md) nennt die verwendeten Bausteine und die Grenzen der Prüfung.
+
+### Bildvergleich
+
+Bild 6 von 12, Spielschritt 259 im selben Ablauf. [Spielszene als GIF ansehen](bilder/spiel.gif).
+
+| Vorher | Nachher |
+| --- | --- |
+| ![Küstendrift vor der Änderung](bilder/steuerung-vorher.jpg) | ![Küstendrift nach der Änderung](bilder/steuerung-nachher.jpg) |

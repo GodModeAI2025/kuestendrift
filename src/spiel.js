@@ -57,7 +57,7 @@ function coastalRoad(){
       c.strokeStyle='rgba(12,9,16,'+r(.21,.56)+')';c.lineWidth=r(6,15);c.stroke();
     }
   }
-  const m=mat(0xbbc5d6,{map,bumpMap:map,bumpScale:.042,roughness:.74});
+  const m=mat(0xbbc5d6,{map,bumpMap:map,bumpScale:.061,roughness:.65});
   road.strip(scene,-20,711,-4.32,4.32,m,0,16.3,.75);
   const earth=grainMap(753);earth.repeat.set(3.2,128);
   const mesa=mat(0xdcb279,{map:earth,bumpMap:earth,bumpScale:.14,roughness:.97});
@@ -103,7 +103,7 @@ function coastalRoad(){
       p.setXYZ(i,x*n,y*(n+.12*y)+.19*x,z*n);
     }
     geo.computeVertexNormals();
-    instances(scene,geo,mat(0xdfae85,{map:strata,bumpMap:strata,bumpScale:.062,flatShading:true}),159,(o,i)=>{
+    instances(scene,geo,mat(0xdfae85,{map:strata,bumpMap:strata,bumpScale:.106,flatShading:true}),159,(o,i)=>{
     const d=r(-10,685),x=r(6.68,16),scale=r(1.04,5.62);
     o.position.copy(road.point(d,-x,-.33+smooth(5.3,17,x)*(.74*x+4+3*sin(d*.093))-.36*scale));o.rotation.set(r(-.3,.2),r(0,6.2),r(-.6,.6));
     o.scale.set(min((x-5.4)*.68,scale*1.2),scale*r(.59,1.12),min((x-5.44)*.84,scale*r(.76,2.1)));
@@ -160,7 +160,7 @@ function sea(){
 }
 function setup(){
   stats(['points','Punkte'],['speed','km/h'],['left','Zum Meer']);
-  sun=world({top:'#594d98',horizon:'#ffc078',sun:[62,31,-96],ground:'#8d756c',ambient:'#cfdbff',light:'#ffdfa7',density:.00285,fog:'#e8ab9f',power:3.45,hemi:1.88,reflect:.41,shadow:30,map:1536,exposure:1.17,far:1590});
+  sun=world({top:'#594d98',horizon:'#ffc078',sun:[62,31,-96],ground:'#8d756c',ambient:'#cfdbff',light:'#ffdfa7',density:.00285,fog:'#e8ab9f',power:3.84,hemi:1.57,reflect:.48,shadow:30,map:1536,exposure:1.17,far:1590});
   longboard();coastalRoad();water=sea();
 }
 
@@ -265,7 +265,7 @@ function draw(dt,t){
   const cover=state.phase==='intro'&&camera.aspect>1;
   const cameraX=x+lean*.47+(cover?2.32:.47);
   const at=road.point(d-(cover?3.5:3.74)-(camera.aspect<1?1.77:0),cameraX,1.25+v*.015+roll*.54);
-  const aim=road.point(d+(cover?5.25:5.25+v*.139),x+side*.32-(cover?3.42:0),1.61);
+  const aim=road.point(d+(cover?5.25:5.25+v*.139),x+side*.32-(cover?3.42:0),state.phase==='intro'&&!cover?-1.49:1.61);
   view(at,aim,54+v*.56+slide*2.82,dt,11.3,-lean*.051);
   water.value=t;
   const traffic=cars.find(a=>a.at>d&&a.at-d<(v+a.speed)*1.5);
@@ -297,6 +297,6 @@ const duo=race({
 run({duo,id:'kuestendrift',title:'Küsten\ndrift',over:'Sonnenpass    /    640 m',start:'Abstoßen',
  text:'Tief gehen, in die Kurven lehnen und im Rutschen eine Hand aufsetzen. Am Ende wartet das Meer.',
  aside:'Ein langer Slide bringt Punkte. Für knappe Begegnungen gibt es 145 extra.',
- keys:'← →   Lehnen     ↑ oder ↓   Tief gehen     Leertaste   Rutschen\nMit gedrückter Maus lenken und ducken.',
- phone:'Links steuern, zum Ducken nach unten ziehen. Rechts „Slide“ halten.',
+ controls:[['← →','Lehnen'],['Leertaste halten','Rutschen'],['↑ oder ↓','Tief gehen'],['Maus ziehen','Steuern und ducken']],
+ phone:'Links lenken, nach unten ziehen zum Ducken. In Kurven „Slide“ halten.',
  actions:[['Space','Slide','␣']],mouseAxis:true,hintDuration:3.56,victory:'Unten angekommen',setup,reset,tick,draw});
