@@ -1,10 +1,13 @@
 import * as T from 'three';
 import {PI,TAU,sin,cos,abs,min,max,sqrt,pow,floor,round,exp,atan2,hypot,clamp,mix,smooth,damp,wrap,vec,scene,camera,renderer,state,random,run,guide,finish,stats,$,setText,axes,held,flash,impact,moment,view,sound,ambience,load,store,meter} from './engine.js';
-import {group,mesh,mat,loft,unlit,instances,grid,paint,clouds,world,motes,glow,shade,box,rod,disc,label,bake,orb,torus,tube,noiseMap} from './art.js';
+import {photo,group,mesh,mat,loft,unlit,instances,grid,paint,clouds,world,motes,glow,shade,box,rod,disc,label,bake,orb,torus,tube,noiseMap} from './art.js';
 import {person} from './people.js';
 import {grainMap,sandstone} from './rock.js';
 import {track,roadMap} from './street.js';
 import {sedan} from './cars.js';
+import erdeBild from './bilder/erde.webp';
+import felsBild from './bilder/fels.webp';
+const [earth,rock]=await Promise.all([photo(erdeBild),photo(felsBild)]);
 
 const r=random(841),goal=640,atSea=-128;
 function heading(d){
@@ -59,8 +62,8 @@ function coastalRoad(){
   }
   const m=mat(0xbbc5d6,{map,bumpMap:map,bumpScale:.061,roughness:.65});
   road.strip(scene,-20,711,-4.32,4.32,m,0,16.3,.75);
-  const earth=grainMap(753);earth.repeat.set(3.2,128);
-  const mesa=mat(0xdcb279,{map:earth,bumpMap:earth,bumpScale:.14,roughness:.97});
+  earth.repeat.set(9,148);rock.repeat.set(3,2);
+  const mesa=mat(0xffe2b4,{map:earth,bumpMap:earth,bumpScale:1.2,roughness:.97});
   for(const s of [-1,1]){
     const dirt=grid(19,483,(u,v)=>{
       const x=4.26+u*u*45,d=v*738-18,rel=smooth(5.3,17,x);
@@ -93,7 +96,6 @@ function coastalRoad(){
     o.scale.set(r(.71,1.38),r(.21,1.26),1);
     return new T.Color().setHSL(r(.089,.146),.58,r(.53,.87));
   },false);
-  const strata=grainMap(9,true);
   for(let j=0;j<5;j++){
     const geo=new T.IcosahedronGeometry(1,j%2+1);
     const p=geo.attributes.position;
@@ -103,7 +105,7 @@ function coastalRoad(){
       p.setXYZ(i,x*n,y*(n+.12*y)+.19*x,z*n);
     }
     geo.computeVertexNormals();
-    instances(scene,geo,mat(0xdfae85,{map:strata,bumpMap:strata,bumpScale:.106,flatShading:true}),159,(o,i)=>{
+    instances(scene,geo,mat(new T.Color(1.5,1.25,1.05),{map:rock,bumpMap:rock,bumpScale:2}),159,(o,i)=>{
     const d=r(-10,685),x=r(6.68,16),scale=r(1.04,5.62);
     o.position.copy(road.point(d,-x,-.33+smooth(5.3,17,x)*(.74*x+4+3*sin(d*.093))-.36*scale));o.rotation.set(r(-.3,.2),r(0,6.2),r(-.6,.6));
     o.scale.set(min((x-5.4)*.68,scale*1.2),scale*r(.59,1.12),min((x-5.44)*.84,scale*r(.76,2.1)));

@@ -117,3 +117,7 @@ Bild 6 von 12, Spielschritt 259 im selben Ablauf. [Spielszene als GIF ansehen](b
 | Vorher | Nachher |
 | --- | --- |
 | ![Küstendrift vor der Änderung](bilder/steuerung-vorher.jpg) | ![Küstendrift nach der Änderung](bilder/steuerung-nachher.jpg) |
+
+## Echte Oberflächen · 27. Dezember 2026
+
+Ersetze Fels und Hang durch CC0-Vorlagen von Poly Haven: [Fels](https://polyhaven.com/a/rock_face_03) und [trockener Hang](https://polyhaven.com/a/dry_ground_rocks). Der gezeichnete Asphalt mit seinen Bremsspuren bleibt. Die Asphaltfotos wirkten zu dunkel und zu glatt. Verkleinere die Vorlagen mit einem Skript im Projekt und bette sie in die HTML-Datei ein. Regeln, Strecke, Steuerung und Online-Modus bleiben unverändert. Vergleiche denselben Spielschritt und übernimm nur, was besser aussieht.

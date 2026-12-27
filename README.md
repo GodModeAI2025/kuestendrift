@@ -8,7 +8,7 @@ Vom Sonnenpass führen 640 Meter Straße bis zum Meer. In der Hocke gewinnt das 
 
 ## Start und Steuerung
 
-„Abstoßen“ anklicken oder die Eingabetaste drücken. Für das Spiel genügen die Datei `index.html` und ein Browser mit WebGL 2. Three.js 0.180.0 ist eingebettet. Alleine kannst du auch ohne Netz spielen. Modelle, Texturen und Ton entstehen im Browser.
+„Abstoßen“ anklicken oder die Eingabetaste drücken. Für das Spiel genügen die Datei `index.html` und ein Browser mit WebGL 2. Three.js 0.180.0 ist eingebettet. Alleine kannst du auch ohne Netz spielen. Fels und Hang stammen von Poly Haven und stecken verkleinert in der Datei. Alles andere entsteht im Browser.
 
 - Links und rechts oder A und D zum Lehnen. Für die Hocke eine senkrechte Richtung halten.
 - Leertaste oder linke Umschalttaste halten, um die Hand aufzusetzen. Bestimme zu Beginn des Slides durch deine Lenkung, auf welcher Seite du rutschst.
@@ -41,6 +41,20 @@ Bei reduzierter Bewegung in den Systemeinstellungen bleibt der Horizont waagerec
 | ![Küstendrift, frühere Fahrt](bilder/fahrt-alt.jpg) | ![Küstendrift, optimierte Fahrt](bilder/fahrt-neu.jpg) |
 
 562 m vor dem Meer beim Slide am blauen Wagen, jeweils bei Spielschritt 253.
+
+## Echte Oberflächen · 27. Dezember 2026
+
+Fels und Hang beruhen jetzt auf fotografierten Vorlagen von Poly Haven: [Fels](https://polyhaven.com/a/rock_face_03) und [trockener Hang](https://polyhaven.com/a/dry_ground_rocks). Sie stehen unter [CC0](https://polyhaven.com/license). Der gezeichnete Asphalt mit seinen Bremsspuren bleibt. Die Asphaltfotos wirkten zu dunkel und zu glatt. Regeln, Strecke und Fahrverhalten sind gleich geblieben.
+
+| Vorher | Jetzt |
+| --- | --- |
+| ![Gezeichnete Oberflächen](bilder/polyhaven-vorher.jpg) | ![Oberflächen aus Vorlagen](bilder/polyhaven-nachher.jpg) |
+
+480 m vor dem Meer, jeweils Spielschritt 527. Die Datei wächst von 0,65 auf 1,24 MB. Abwechselnd gemessen, in Chrome auf einem ausgelasteten Mac mit M5 Max bei 1600 × 900 und ohne Bildbegrenzung: vorher 638 und 617 Bilder pro Sekunde, jetzt 617 und 571. Der Start dauert bis zu 180 ms länger.
+
+Geprüft in Chrome mit Spielablauf, Touchgrößen, axe-core und einer Runde zu zweit über eine nachgebildete Vermittlung. Firefox und Safari liefen mit dieser Fassung noch nicht.
+
+`node werkzeug/bilder.cjs <Ordner mit den Vorlagen>` rechnet die Bilder neu.
 
 ## Erster Bildvergleich
 
@@ -105,6 +119,6 @@ npm run test:browser
 npm run test:online
 ```
 
-Die Browserprüfung startet die Datei und eine lokale Website jeweils in Chrome, Firefox und WebKit. Sie kontrolliert in Chrome zusätzlich ausgewählte Hinweise zur Barrierefreiheit mit axe-core. Die Online-Prüfung benötigt Internet. Zwei getrennte Chrome-Prozesse öffnen einen echten Raum, unterbrechen die Verbindung und prüfen Fortsetzen, Ergebnis, Revanche und Verlassen. Das ist keine Prüfung an zwei physischen Geräten in verschiedenen Netzen.
+Die Browserprüfung startet die Datei und eine lokale Website jeweils in Chrome, Firefox und WebKit. Sie kontrolliert in Chrome zusätzlich ausgewählte Hinweise zur Barrierefreiheit mit axe-core. Die Online-Prüfung ersetzt die Vermittlung durch eine Nachbildung, `ECHT=1` nimmt PeerJS Cloud. Zwei getrennte Chrome-Prozesse öffnen einen Raum, unterbrechen die Verbindung und prüfen Fortsetzen, Ergebnis, Revanche und Verlassen. Das ist keine Prüfung an zwei physischen Geräten in verschiedenen Netzen.
 
 [Projektauftrag und Erkenntnisse](PROMPT.md) · [Architektur](docs/ARCHITEKTUR.md)
